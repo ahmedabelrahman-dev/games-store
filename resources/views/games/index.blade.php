@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
+@php $isDark = session('theme', 'dark') === 'dark'; @endphp
 <style>
     @keyframes float {
         0%, 100% { transform: translateY(0px) rotate(-5deg); }
@@ -20,7 +21,7 @@
         text-shadow: 0 0 20px rgba(168, 85, 247, 0.8), 0 0 40px rgba(168, 85, 247, 0.5);
     }
     .glass-effect {
-        background: rgba(17, 24, 39, 0.7);
+        background: {{ $isDark ? 'rgba(17, 24, 39, 0.7)' : 'rgba(255, 255, 255, 0.85)' }};
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
     }
@@ -90,7 +91,7 @@
                                     type="text" 
                                     name="search" 
                                     placeholder="Search for games, genres, or platforms..." 
-                                    class="flex-1 px-6 py-4 bg-gray-900/50 text-white border border-gray-700/50 rounded-xl focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 focus:outline-none transition placeholder-gray-500"
+                                    class="flex-1 px-6 py-4 border rounded-xl focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 focus:outline-none transition {{ $isDark ? 'bg-gray-900/50 text-white border-gray-700/50 placeholder-gray-500' : 'bg-white text-gray-900 border-gray-300 placeholder-gray-400' }}"
                                     value="{{ request('search') }}"
                                 />
                                 <button 
@@ -147,7 +148,7 @@
                     <!-- Category Filter -->
                     <select 
                         name="category" 
-                        class="px-6 py-3 bg-gray-900/50 text-white border border-gray-700/50 rounded-xl focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 focus:outline-none transition"
+                        class="px-6 py-3 border rounded-xl focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 focus:outline-none transition {{ $isDark ? 'bg-gray-900/50 text-white border-gray-700/50' : 'bg-white text-gray-900 border-gray-300' }}"
                     >
                         <option value="">All Categories</option>
                         @foreach($categories as $category)
@@ -160,7 +161,7 @@
                     <!-- Genre Filter -->
                     <select 
                         name="genre" 
-                        class="px-6 py-3 bg-gray-900/50 text-white border border-gray-700/50 rounded-xl focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 focus:outline-none transition"
+                        class="px-6 py-3 border rounded-xl focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 focus:outline-none transition {{ $isDark ? 'bg-gray-900/50 text-white border-gray-700/50' : 'bg-white text-gray-900 border-gray-300' }}"
                     >
                         <option value="">All Genres</option>
                         @foreach($genres ?? [] as $genre)
@@ -173,7 +174,7 @@
                     <!-- Price Filter -->
                     <select 
                         name="price_type" 
-                        class="px-6 py-3 bg-gray-900/50 text-white border border-gray-700/50 rounded-xl focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 focus:outline-none transition"
+                        class="px-6 py-3 border rounded-xl focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 focus:outline-none transition {{ $isDark ? 'bg-gray-900/50 text-white border-gray-700/50' : 'bg-white text-gray-900 border-gray-300' }}"
                     >
                         <option value="">All Games</option>
                         <option value="free" {{ request('price_type') == 'free' ? 'selected' : '' }}>💚 Free Games</option>
@@ -184,7 +185,7 @@
                     <div class="relative">
                         <select 
                             name="platform" 
-                            class="px-6 py-3 w-full bg-gray-900/50 text-white border border-gray-700/50 rounded-xl focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 focus:outline-none transition appearance-none"
+                            class="px-6 py-3 w-full border rounded-xl focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 focus:outline-none transition appearance-none {{ $isDark ? 'bg-gray-900/50 text-white border-gray-700/50' : 'bg-white text-gray-900 border-gray-300' }}"
                         >
                             <option value="">All Platforms</option>
                             @foreach($platforms ?? [] as $platform)
@@ -211,7 +212,7 @@
                         <button 
                             type="button"
                             onclick="document.querySelector('select[name=platform]').value='PC (Windows)'; this.closest('form').submit();"
-                            class="flex-1 px-4 py-3 bg-gray-900/50 border border-gray-700/50 rounded-xl hover:border-purple-500 hover:bg-purple-900/20 transition {{ request('platform') == 'PC (Windows)' ? 'border-purple-500 bg-purple-900/20' : '' }}"
+                            class="flex-1 px-4 py-3 border rounded-xl transition {{ $isDark ? 'bg-gray-900/50 border-gray-700/50 hover:border-purple-500 hover:bg-purple-900/20' : 'bg-white border-gray-300 hover:border-purple-500 hover:bg-purple-50' }} {{ request('platform') == 'PC (Windows)' ? ($isDark ? 'border-purple-500 bg-purple-900/20' : 'border-purple-500 bg-purple-50') : '' }}"
                             title="Filter by PC"
                         >
                             <svg class="w-6 h-6 mx-auto text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
@@ -221,7 +222,7 @@
                         <button 
                             type="button"
                             onclick="document.querySelector('select[name=platform]').value='Web Browser'; this.closest('form').submit();"
-                            class="flex-1 px-4 py-3 bg-gray-900/50 border border-gray-700/50 rounded-xl hover:border-blue-500 hover:bg-blue-900/20 transition {{ request('platform') == 'Web Browser' ? 'border-blue-500 bg-blue-900/20' : '' }}"
+                            class="flex-1 px-4 py-3 border rounded-xl transition {{ $isDark ? 'bg-gray-900/50 border-gray-700/50 hover:border-blue-500 hover:bg-blue-900/20' : 'bg-white border-gray-300 hover:border-blue-500 hover:bg-blue-50' }} {{ request('platform') == 'Web Browser' ? ($isDark ? 'border-blue-500 bg-blue-900/20' : 'border-blue-500 bg-blue-50') : '' }}"
                             title="Filter by Browser"
                         >
                             <svg class="w-6 h-6 mx-auto text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
@@ -236,7 +237,7 @@
                     <!-- Sort By -->
                     <select 
                         name="sort" 
-                        class="px-6 py-3 bg-gray-900/50 text-white border border-gray-700/50 rounded-xl focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 focus:outline-none transition"
+                        class="px-6 py-3 border rounded-xl focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 focus:outline-none transition {{ $isDark ? 'bg-gray-900/50 text-white border-gray-700/50' : 'bg-white text-gray-900 border-gray-300' }}"
                     >
                         <option value="latest" {{ request('sort') == 'latest' ? 'selected' : '' }}>Latest</option>
                         <option value="popular" {{ request('sort') == 'popular' ? 'selected' : '' }}>Most Popular</option>
@@ -252,7 +253,7 @@
                     </button>
 
                     <!-- Clear Filters Button -->
-                    <a href="{{ route('games.index') }}" class="px-6 py-3 bg-gray-700 text-white rounded-xl hover:bg-gray-600 transition text-center font-bold">
+                    <a href="{{ route('games.index') }}" class="px-6 py-3 rounded-xl transition text-center font-bold {{ $isDark ? 'bg-gray-700 text-white hover:bg-gray-600' : 'bg-gray-200 text-gray-900 hover:bg-gray-300' }}">
                         Clear All
                     </a>
                         <option value="release_date" {{ request('sort') == 'release_date' ? 'selected' : '' }}>Release Date</option>
@@ -269,7 +270,7 @@
             <div class="lg:col-span-3">
                 <!-- Section Title -->
                 <div class="mb-8">
-                    <h2 class="text-3xl font-bold text-white mb-2">Featured Games</h2>
+                    <h2 class="text-3xl font-bold {{ $isDark ? 'text-white' : 'text-gray-900' }} mb-2">Featured Games</h2>
                     <div class="h-1 w-24 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full"></div>
                 </div>
 
@@ -277,7 +278,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
             @forelse($games as $game)
                 <a href="{{ route('games.show', $game->slug) }}" class="group">
-                    <div class="bg-slate-900/80 backdrop-blur-md border border-white/10 rounded-xl overflow-hidden hover:transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-[0_0_30px_-5px_rgba(168,85,247,0.6)]">
+                    <div class="backdrop-blur-md rounded-xl overflow-hidden hover:transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-[0_0_30px_-5px_rgba(168,85,247,0.6)] {{ $isDark ? 'bg-slate-900/80 border border-white/10' : 'bg-white border border-gray-200' }}">
                         <!-- FREE Badge -->
                         <div class="absolute top-2 left-2 z-10 bg-gradient-to-r from-green-500 to-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">
                             FREE
@@ -285,7 +286,7 @@
                         
                         <!-- Game Cover -->
                         @if($game->thumbnail)
-                            <div class="relative h-48 overflow-hidden bg-gray-700">
+                            <div class="relative h-48 overflow-hidden {{ $isDark ? 'bg-gray-700' : 'bg-gray-200' }}">
                                 <img 
                                     src="{{ $game->thumbnail }}" 
                                     alt="{{ $game->title }}"
@@ -299,7 +300,7 @@
                                 <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                             </div>
                         @elseif($game->cover_image)
-                            <div class="relative h-48 overflow-hidden bg-gray-700">
+                            <div class="relative h-48 overflow-hidden {{ $isDark ? 'bg-gray-700' : 'bg-gray-200' }}">
                                 <img 
                                     src="{{ asset('storage/' . $game->cover_image) }}" 
                                     alt="{{ $game->title }}"
@@ -308,18 +309,18 @@
                             </div>
                         @else
                             <div class="relative h-48 bg-gradient-to-br from-purple-600 to-gray-700 flex items-center justify-center">
-                                <span class="text-gray-300">No Image</span>
+                                <span class="{{ $isDark ? 'text-gray-300' : 'text-white' }}">No Image</span>
                             </div>
                         @endif
                         
                         <!-- Game Info -->
-                        <div class="p-4 bg-gradient-to-b from-gray-800 to-gray-900">
-                            <h3 class="text-lg font-bold text-white mb-2 group-hover:text-purple-400 transition line-clamp-1">
+                        <div class="p-4 {{ $isDark ? 'bg-gradient-to-b from-gray-800 to-gray-900' : 'bg-gradient-to-b from-white to-gray-50' }}">
+                            <h3 class="text-lg font-bold {{ $isDark ? 'text-white' : 'text-gray-900' }} mb-2 group-hover:text-purple-400 transition line-clamp-1">
                                 {{ $game->title }}
                             </h3>
                             
                             <!-- Category/Genre -->
-                            <p class="text-sm text-gray-400 mb-2 flex items-center gap-1">
+                            <p class="text-sm {{ $isDark ? 'text-gray-400' : 'text-gray-600' }} mb-2 flex items-center gap-1">
                                 @if($game->category)
                                     <span>{{ $game->category->icon }}</span>
                                     <span>{{ $game->category->name }}</span>
@@ -344,7 +345,7 @@
                                         @endif
                                     @endfor
                                 </div>
-                                <span class="text-gray-400 text-xs ml-2">({{ $game->comments()->count() }})</span>
+                                <span class="text-xs ml-2 {{ $isDark ? 'text-gray-400' : 'text-gray-600' }}">({{ $game->comments()->count() }})</span>
                             </div>
                             
                             <!-- Price Badge -->
@@ -356,7 +357,7 @@
                                         FREE
                                     @endif
                                 </span>
-                                <span class="text-xs text-gray-500">{{ $game->platform }}</span>
+                                <span class="text-xs {{ $isDark ? 'text-gray-500' : 'text-gray-600' }}">{{ $game->platform }}</span>
                             </div>
                         </div>
                     </div>
@@ -364,11 +365,11 @@
             @empty
                 <div class="col-span-full text-center py-20">
                     <div class="glass-effect border border-purple-500/30 rounded-2xl p-12 inline-block">
-                        <svg class="w-16 h-16 text-gray-600 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-16 h-16 {{ $isDark ? 'text-gray-600' : 'text-gray-400' }} mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                         </svg>
-                        <p class="text-gray-400 text-lg mb-2">No games found</p>
-                        <p class="text-gray-500 text-sm">Try adjusting your filters or search terms</p>
+                        <p class="text-lg mb-2 {{ $isDark ? 'text-gray-400' : 'text-gray-600' }}">No games found</p>
+                        <p class="text-sm {{ $isDark ? 'text-gray-500' : 'text-gray-500' }}">Try adjusting your filters or search terms</p>
                     </div>
                 </div>
             @endforelse
@@ -382,13 +383,13 @@
 
             <!-- Sidebar: Trending Activity Feed -->
             <div class="lg:col-span-1">
-                <div class="bg-slate-900/80 backdrop-blur-md border border-purple-500/30 rounded-xl p-6 sticky top-24 shadow-lg">
+                <div class="backdrop-blur-md rounded-xl p-6 sticky top-24 shadow-lg {{ $isDark ? 'bg-slate-900/80 border border-purple-500/30' : 'bg-white border border-purple-200' }}">
                     <div class="flex items-center gap-2 mb-6">
                         <svg class="w-6 h-6 text-purple-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z" />
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 18a3.75 3.75 0 00.495-7.467 5.99 5.99 0 00-1.925 3.546 5.974 5.974 0 01-2.133-1A3.75 3.75 0 0012 18z" />
                         </svg>
-                        <h3 class="text-xl font-bold text-white">Trending Now</h3>
+                        <h3 class="text-xl font-bold {{ $isDark ? 'text-white' : 'text-gray-900' }}">Trending Now</h3>
                     </div>
 
                     <div class="space-y-4">
@@ -400,7 +401,7 @@
                         @endphp
 
                         @forelse($recentActivity as $activity)
-                            <div class="bg-gray-900/50 border border-gray-700/50 rounded-lg p-3 hover:border-purple-500/50 transition">
+                            <div class="rounded-lg p-3 transition {{ $isDark ? 'bg-gray-900/50 border border-gray-700/50 hover:border-purple-500/50' : 'bg-gray-50 border border-gray-200 hover:border-purple-400' }}">
                                 <div class="flex items-start gap-3">
                                     <div class="flex-shrink-0">
                                         <div class="w-10 h-10 bg-gradient-to-br from-purple-600 to-pink-600 rounded-full flex items-center justify-center text-white font-bold">
@@ -408,8 +409,8 @@
                                         </div>
                                     </div>
                                     <div class="flex-1 min-w-0">
-                                        <p class="text-sm text-gray-300">
-                                            <span class="font-semibold text-white">{{ $activity->user->name }}</span>
+                                        <p class="text-sm {{ $isDark ? 'text-gray-300' : 'text-gray-700' }}">
+                                            <span class="font-semibold {{ $isDark ? 'text-white' : 'text-gray-900' }}">{{ $activity->user->name }}</span>
                                             rated
                                         </p>
                                         <p class="text-sm text-purple-400 truncate">{{ $activity->game->title }}</p>
@@ -419,32 +420,32 @@
                                                     ★
                                                 @endfor
                                             </div>
-                                            <span class="text-xs text-gray-500">{{ $activity->created_at->diffForHumans() }}</span>
+                                            <span class="text-xs {{ $isDark ? 'text-gray-500' : 'text-gray-500' }}">{{ $activity->created_at->diffForHumans() }}</span>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         @empty
                             <div class="text-center py-4">
-                                <p class="text-gray-500 text-sm">No recent activity</p>
+                                <p class="text-sm {{ $isDark ? 'text-gray-500' : 'text-gray-600' }}">No recent activity</p>
                             </div>
                         @endforelse
                     </div>
 
                     <!-- Quick Stats -->
-                    <div class="mt-6 pt-6 border-t border-gray-700/50">
+                    <div class="mt-6 pt-6 border-t {{ $isDark ? 'border-gray-700/50' : 'border-gray-200' }}">
                         <div class="space-y-3">
                             <div class="flex items-center justify-between">
-                                <span class="text-gray-400 text-sm">Total Games</span>
-                                <span class="text-white font-bold">{{ \App\Models\Game::count() }}</span>
+                                <span class="text-sm {{ $isDark ? 'text-gray-400' : 'text-gray-600' }}">Total Games</span>
+                                <span class="font-bold {{ $isDark ? 'text-white' : 'text-gray-900' }}">{{ \App\Models\Game::count() }}</span>
                             </div>
                             <div class="flex items-center justify-between">
-                                <span class="text-gray-400 text-sm">Total Reviews</span>
-                                <span class="text-white font-bold">{{ \App\Models\Comment::count() }}</span>
+                                <span class="text-sm {{ $isDark ? 'text-gray-400' : 'text-gray-600' }}">Total Reviews</span>
+                                <span class="font-bold {{ $isDark ? 'text-white' : 'text-gray-900' }}">{{ \App\Models\Comment::count() }}</span>
                             </div>
                             <div class="flex items-center justify-between">
-                                <span class="text-gray-400 text-sm">Active Users</span>
-                                <span class="text-white font-bold">{{ \App\Models\User::count() }}</span>
+                                <span class="text-sm {{ $isDark ? 'text-gray-400' : 'text-gray-600' }}">Active Users</span>
+                                <span class="font-bold {{ $isDark ? 'text-white' : 'text-gray-900' }}">{{ \App\Models\User::count() }}</span>
                             </div>
                         </div>
                     </div>

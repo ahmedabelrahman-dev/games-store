@@ -14,7 +14,7 @@
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans antialiased {{ session('theme', 'dark') === 'dark' ? 'bg-gray-900' : 'bg-white' }}">
+    <body class="font-sans antialiased {{ session('theme', 'dark') === 'dark' ? 'bg-gray-900 text-gray-100' : 'bg-white text-gray-900' }}">
         <div class="min-h-screen {{ session('theme', 'dark') === 'dark' ? 'bg-gray-900' : 'bg-gray-50' }}">
             @include('layouts.navigation')
 

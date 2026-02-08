@@ -122,10 +122,10 @@
                 </div>
 
                 <div class="mt-3 space-y-1">
-                    <a href="{{ route('profile.edit') }}" class="block px-4 py-2 text-gray-300 hover:text-white hover:bg-gray-700 rounded-md text-base font-medium transition">
+                    <a href="{{ route('profile.edit') }}" class="block px-4 py-2 {{ session('theme', 'dark') === 'dark' ? 'text-gray-300 hover:text-white hover:bg-gray-700' : 'text-gray-700 hover:text-gray-900 hover:bg-gray-100' }} rounded-md text-base font-medium transition">
                         Profile
                     </a>
-                    <a href="{{ route('settings') }}" class="block px-4 py-2 text-gray-300 hover:text-white hover:bg-gray-700 rounded-md text-base font-medium transition">
+                    <a href="{{ route('settings') }}" class="block px-4 py-2 {{ session('theme', 'dark') === 'dark' ? 'text-gray-300 hover:text-white hover:bg-gray-700' : 'text-gray-700 hover:text-gray-900 hover:bg-gray-100' }} rounded-md text-base font-medium transition">
                         Settings
                     </a>
 
@@ -134,9 +134,9 @@
                         @csrf
 
                         <a href="{{ route('logout') }}"
-                                onclick="event.preventDefault();
-                                            this.closest('form').submit();"
-                                class="block px-4 py-2 text-gray-300 hover:text-white hover:bg-gray-700 rounded-md text-base font-medium transition">
+                            onclick="event.preventDefault();
+                                    this.closest('form').submit();"
+                            class="block px-4 py-2 {{ session('theme', 'dark') === 'dark' ? 'text-gray-300 hover:text-white hover:bg-gray-700' : 'text-gray-700 hover:text-gray-900 hover:bg-gray-100' }} rounded-md text-base font-medium transition">
                             {{ __('Log Out') }}
                         </a>
                     </form>
@@ -144,10 +144,10 @@
             </div>
         @else
             <div class="pt-4 pb-3 space-y-1">
-                <a href="{{ route('login') }}" class="block px-4 py-2 text-gray-300 hover:text-white hover:bg-gray-700 rounded-md text-base font-medium transition">
+                <a href="{{ route('login') }}" class="block px-4 py-2 {{ session('theme', 'dark') === 'dark' ? 'text-gray-300 hover:text-white hover:bg-gray-700' : 'text-gray-700 hover:text-gray-900 hover:bg-gray-100' }} rounded-md text-base font-medium transition">
                     Sign In
                 </a>
-                <a href="{{ route('register') }}" class="block px-4 py-2 text-gray-300 hover:text-white hover:bg-gray-700 rounded-md text-base font-medium transition">
+                <a href="{{ route('register') }}" class="block px-4 py-2 {{ session('theme', 'dark') === 'dark' ? 'text-gray-300 hover:text-white hover:bg-gray-700' : 'text-gray-700 hover:text-gray-900 hover:bg-gray-100' }} rounded-md text-base font-medium transition">
                     Sign Up
                 </a>
             </div>
